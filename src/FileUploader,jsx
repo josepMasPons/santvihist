@@ -1,0 +1,23 @@
+import React, { useRef, useEffect } from 'react';
+
+function FileUploader({ handleFileChange }) {
+  const fileInputRef = useRef();
+
+  useEffect(() => {
+    if (fileInputRef.current) {
+      fileInputRef.current.setAttribute('webkitdirectory', '');
+    }
+  }, []);
+
+  return (
+    <input
+      type="file"
+      id="fileInput"
+      ref={fileInputRef}
+      multiple
+      onChange={handleFileChange}
+    />
+  );
+}
+
+export default FileUploader;

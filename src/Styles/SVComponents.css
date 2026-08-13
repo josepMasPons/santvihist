@@ -1,0 +1,118 @@
+.efectoZoom {
+  transition: transform 0.2s;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.efectoZoom:hover {
+  transform: scale(1.1);
+}
+
+.parrafo {
+  white-space: pre-line;
+}
+
+.boton-redCorporative {
+  background: linear-gradient(to bottom, #822525, #c62828) !important;
+  border-color: #c62828 !important;
+}
+
+.boton-redCorporative:hover {
+  transform: scale(1.05);
+}
+
+.boton-reproduccion {
+  height: 10%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  color: #c62828;
+  border-radius: 50%;
+  font-size: 3rem;
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out;
+}
+
+.boton-reproduccion:hover {
+  transform: scale(1.1);
+}
+
+.icono-play {
+  width: 5rem; /* Establece el ancho fijo deseado para la icona */
+  height: auto; /* Permite que la altura se ajuste automáticamente */
+  font-size: 5rem; /* Mantiene el tamaño de la icona en 3rem */
+}
+
+.icono-play:hover {
+  animation: saltar 1s linear infinite;
+  cursor: pointer;
+}
+
+.icono-download {
+  width: 3rem; /* Establece el ancho fijo deseado para la icona */
+  height: auto; /* Permite que la altura se ajuste automáticamente */
+  font-size: 3rem; /* Mantiene el tamaño de la icona en 3rem */
+}
+
+.icono-download:hover {
+  animation: saltar 1s linear infinite;
+  cursor: pointer;
+}
+
+.leyenda {
+  color: black;
+  font-size: 50%;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+@keyframes saltar {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.iframe-container-vimeo {
+  padding: 56.25% 0 0 0;
+  position: relative;
+}
+
+.iframe-vimeo {
+  position: absolute;
+  top: 0;
+  width: 75%;
+  height: 75%;
+  border-radius: 25px;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 2);
+  background-color: black;
+}
+
+@media (max-width: 767px) {
+  /* Tamaño de pantalla correspondiente a dispositivos móviles */
+  .iframe-vimeo {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+    background-color: black;
+  }
+}
+
+.text-informative {
+  font-size: 0.7em;
+}
+
+.transperente {
+  opacity: 0.5;
+}
