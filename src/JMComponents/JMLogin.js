@@ -19,6 +19,7 @@ import logo10 from "../Imatges/f10.jpg";
 import logo11 from "../Imatges/f11.jpg";
 import logo12 from "../Imatges/f12.jpg"; 
 import JMHeader from "./JMHeader";
+import Benrera from "../JMGlobal/Benrera";
 
 const JMLogin = () => {
    //************************************************************* 
@@ -62,20 +63,7 @@ const JMLogin = () => {
     localStorage.setItem('PassMail', '');
     localStorage.setItem('PassNom', '');
     localStorage.setItem('PassNiv', '');
-    
-    const anularReturn = (event) => {
-      event.preventDefault();     
-      if (window.history.state && window.history.state.preventExit) {
-        navigate(0);
-      }
-    }   
-    window.history.pushState({preventExit: true},'');   
-    window.addEventListener('popstate',anularReturn);  
-    return () => {
-      window.removeEventListener('popstate',anularReturn);
-      window.history.replaceState(null,'');
-    }    
-   }, [navigate]);
+   }, []);
 
    // useEffect per carregar keys i fotos 
   useEffect(() => {
@@ -331,7 +319,10 @@ const handleSubmitParam = () => {
  const Terms = ()  => {
     navigate('/JMTermsConditions');
   } 
-
+ function Sacabat() {
+  
+  }
+Benrera(Sacabat);
 return (
   <>
   <JMHeader /> 

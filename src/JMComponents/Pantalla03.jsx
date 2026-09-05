@@ -8,8 +8,9 @@ import JMHeader from "./JMHeader";
 import "./Global.css";
 import { collection, deleteDoc, writeBatch, doc, limit, query, getDocs } from 'firebase/firestore';
 import imageCompression from 'browser-image-compression';
+import Benrera from '../JMGlobal/Benrera';
+
 export default function Pantalla03() {
-  
   const [media, setMedia] = useState([]);
   const [error, setError] = useState(null);
   const navigate = useNavigate();
@@ -353,7 +354,7 @@ async function uploadFiles() {
   function Docums() {
     setModDocs(true);
   }
-
+  Benrera(Sacabat);
   return (
     <div className="Pantalla03">
       <JMHeader />

@@ -4,6 +4,7 @@ import { db } from "../firebaseLoc";
 import { useNavigate } from "react-router-dom";
 import { Button } from "react-bootstrap";
 import { emoji } from "./emoji";
+import Benrera from "./Benrera";
 
   const Exportacio = () => {
   const navigate = useNavigate();
@@ -138,9 +139,11 @@ const exportFirestore = async (collectionName) => {
     console.error("Error:", error);
     alert("Error en l'exportació");
   }
-};  
-  //   ********************* fi proces **********************************   
-
+};    //   ********************* fi proces ********************************** 
+const Sacabat = () => {
+  navigate("/Backup")
+ }
+Benrera(Sacabat);
   return (
     <>
      <div>      
@@ -151,7 +154,7 @@ const exportFirestore = async (collectionName) => {
                     className="mb-2"
                     variant="warning"
                     size="sm"
-                    onClick={() => navigate("/Backup")}
+                    onClick={Sacabat}
                   >
                          Final programa
                   </Button>

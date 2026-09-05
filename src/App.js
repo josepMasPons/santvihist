@@ -2,7 +2,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import React, { useEffect, useState } from "react";
 import { Button} from 'react-bootstrap';
 import { useNavigate , useLocation} from 'react-router-dom';
-import Versio  from "./Backups/Versio";
+import Versio  from "./JMGlobal/Versio";
  
 function App() {
   

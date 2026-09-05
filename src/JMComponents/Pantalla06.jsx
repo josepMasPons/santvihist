@@ -8,6 +8,7 @@ import { storageCar } from '../firebaseLoc';
 import "./Global.css";
 import JMHeader from "./JMHeader";
 import { Navbar, Container, Button, Row, Col, Card } from "react-bootstrap";
+import Benrera from '../JMGlobal/Benrera';
 
 function Pantalla06() {
   const navigate=useNavigate();
@@ -42,26 +43,6 @@ function Pantalla06() {
   let c20 = localStorage.getItem('Proces120');
   let c21 = localStorage.getItem('Proces023');
   let c99 = localStorage.getItem('Proces025');
-// useEffect per anular buto retorn mòbil *********************
-   useEffect(() => {
-    const anularReturn = (event) => {
-      event.preventDefault();
-    // 1.- evita que el butó enrera et tregui de l'aplicació
-      if (window.history.state && window.history.state.preventExit) {
-          navigate(0);
-      }
-    }
-    // 2.- afageix un estat al historial per no surtir directament
-    window.history.pushState({preventExit: true},'');
-    // 3.- Gestiona events del butó enrera
-    window.addEventListener('popstate',anularReturn);
-    // 4.- Neteja 
-    return () => {
-        window.removeEventListener('popstate',anularReturn);
-        window.history.replaceState(null,'');
-    }
-   }, [navigate]);
- // useEffect per anular buto retorn mòbil *********************
 
   useEffect(() => {       
     const fetchImages = async () => {
@@ -111,7 +92,8 @@ function Pantalla06() {
   function Sacabat() {    
     localStorage.setItem('Programa', '/Pantalla04');
     navigate('/Pantalla04');
-}  
+} 
+Benrera(Sacabat); 
   return (  
    <>
     <JMHeader /> 

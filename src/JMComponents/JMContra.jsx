@@ -6,10 +6,10 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import {storageCar, db } from '../firebaseLoc'; 
 import JMHeader from "./JMHeader";
 import { doc, updateDoc, 
-          getDoc, setDoc,
           getDocs, collection,          
           limit  } from 'firebase/firestore'; 
 import { useNavigate } from 'react-router-dom';
+import Benrera from '../JMGlobal/Benrera';
 
 export default function JMContra() {
   const navigate=useNavigate();
@@ -76,21 +76,6 @@ useEffect(() => {
 
 }, [ccontra]);
 
-  useEffect(() => {
-      const anularReturn = (event) => {
-         event.preventDefault();
-         if (window.history.state && 
-             window.history.state.preventExit) {
-              navigate(0);
-          }
-      } 
-      window.history.pushState({preventExit: true},'');
-      window.addEventListener('popstate',anularReturn);
-      return () => {
-         window.removeEventListener('popstate',anularReturn);
-         window.history.replaceState(null,'');
-      }
-  }, [navigate]);
   const VContra = (event) => {
     setContraError('');
     const trimmedContra = (ccontra || '').trim(); 
@@ -153,7 +138,7 @@ useEffect(() => {
     localStorage.setItem('Programa', '/Pantalla02');
     navigate('/Pantalla02');
   } 
-  
+  Benrera(Sacabat);
   return ( 
     <>    
      <JMHeader />    

@@ -17,6 +17,7 @@ import logo11 from "../Imatges/f11.jpg";
 import logo12 from "../Imatges/f12.jpg";
 import JMHeader from "./JMHeader";
 import "./Global.css";
+import Benrera from "../JMGlobal/Benrera";
 
 function Pantalla02() {
   const navigate=useNavigate();
@@ -38,27 +39,6 @@ function Pantalla02() {
          navigate('/Pantalla02B');
       }       
       }, [directe]);
-  // useEffect per anular buto retorn mòbil *********************
-   useEffect(() => {
-    const anularReturn = (event) => {
-      event.preventDefault();
-    // 1.- evita que el butó enrera et tregui de l'aplicació
-      if (window.history.state && window.history.state.preventExit) {
-          navigate(0);
-      }
-    }
-    // 2.- afageix un estat al historial per no surtir directament
-    window.history.pushState({preventExit: true},'');
-    // 3.- Gestiona events del butó enrera
-    window.addEventListener('popstate',anularReturn);
-    // 4.- Neteja 
-    return () => {
-        window.removeEventListener('popstate',anularReturn);
-        window.history.replaceState(null,'');
-    }
-   }, [navigate]);
- // useEffect per anular buto retorn mòbil *********************
-
   useEffect(() => {     
     const loadRandomImage = () => {
       const imatges = [logo01, logo02, logo03, logo04, logo05, logo06, logo07, logo08, logo09, logo10, logo11, logo12];
@@ -122,6 +102,7 @@ function Pantalla02() {
     localStorage.setItem('Programa', '/Autor02');
     return '/Autor02';
  } 
+ Benrera(Sacabat);
   return (
     <>
     <JMHeader />  

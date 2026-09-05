@@ -1,4 +1,3 @@
-// -------  Versió   per base de dades SANTVIFLIX -----------------
 import React from 'react';
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
@@ -7,6 +6,7 @@ import { collection, getDocs, query, limit } from 'firebase/firestore';
 import { Navbar, Container, Row, Col, Card, Button } from "react-bootstrap";
 import JMHeader from "./JMHeader";
 import './Global.css';
+import Benrera from '../JMGlobal/Benrera';  
 
 function Visites() {
   const navigate = useNavigate();
@@ -16,23 +16,6 @@ function Visites() {
   const [paraulax, setParaulax] = useState(localStorage.getItem('Proces052') || '');
   const [data, setData] = useState([]);
   const [filaSel, setFilaSel] = useState(null);
-
-  // Evitar sortida amb el botó enrere
-  useEffect(() => {
-    const anularReturn = (event) => {
-      event.preventDefault();
-      if (window.history.state && window.history.state.preventExit) {
-        navigate(0);
-      }
-    };
-    window.history.pushState({ preventExit: true }, '');
-    window.addEventListener('popstate', anularReturn);
-    return () => {
-      window.removeEventListener('popstate', anularReturn);
-      window.history.replaceState(null, '');
-    };
-  }, [navigate]);
-
   // Fetch de dades per mostrar fins a 50 registres
   useEffect(() => {
     const fetchData = async () => {
@@ -63,7 +46,7 @@ function Visites() {
     localStorage.setItem('Programa', '/Pantalla02');
     navigate('/Pantalla02');
 }  
-
+Benrera(Sacabat);
   return (
     <>
       <JMHeader /> 

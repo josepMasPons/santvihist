@@ -5,9 +5,10 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import { LazyLoadImage } from 'react-lazy-load-image-component';
 import 'react-lazy-load-image-component/src/effects/blur.css';
 import { storageCar } from '../firebaseLoc';
-import fotoPdf from './logopdf.png';
+import fotoPdf from '../Imatges/logopdf.png';
 import { useNavigate } from "react-router-dom";
 import "./Pantalla04.css";
+import Benrera from '../JMGlobal/Benrera';
 
 function GridView({ elements, onSelect, onSelectPdf }) {
   return (
@@ -180,13 +181,14 @@ function Pantalla04() {
 
   fetchElements();
 }, [c01, c02, c99]);
-const handleBack = () => {
+const Sacabat = () => {
     if (view === 'carousel' || view === 'full') setView('grid');
     else {
       localStorage.setItem('Programa', '/Pantalla03');
       navigate('/Pantalla03');
     }
   };
+  Benrera(Sacabat);
   return (
     <div>
       <div className="M4TextP4x">
@@ -199,7 +201,7 @@ const handleBack = () => {
           <Button
             className="mt-1 custom-logout-btn small-buttonP4"
             variant="light"
-            onClick={handleBack}
+            onClick={Sacabat}
           >
             Enrere
           </Button>

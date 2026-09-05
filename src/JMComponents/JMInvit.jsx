@@ -6,6 +6,7 @@ import { collection, getDocs, doc,
 import JMHeader from "./JMHeader";
 import "./Global.css";
 import { db } from "../firebaseLoc";
+import Benrere from '../JMGlobal/Benrera';
 
 function JMInvit() {
   const navigate = useNavigate();
@@ -187,7 +188,7 @@ const formatDateToDDMMYYYY = (isoDate) => {
     localStorage.setItem('Programa', '/Pantalla02');
     navigate('/Pantalla02');
   }
-
+  Benrere(Sacabat);
   return (
     <>
     <JMHeader />

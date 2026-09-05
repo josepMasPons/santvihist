@@ -5,6 +5,7 @@ import { collection, getDocs } from 'firebase/firestore';
 import JMHeader from "./JMHeader";
 import "./Global.css";
 import {db } from "../firebaseLoc";
+import Benrera from '../JMGlobal/Benrera';  
 
 function Pantalla02b() { 
   const navigate=useNavigate(); 
@@ -23,27 +24,7 @@ function Pantalla02b() {
  
   const emptyRows = itemsPerPage - currentItems.length;
   const paddedItems = [...currentItems, ...Array(emptyRows).fill({ temp: '.', nom: ' ', codi: 'empty' })];
- // useEffect per anular buto retorn mòbil *********************
-     useEffect(() => {
-      const anularReturn = (event) => {
-        event.preventDefault();
-      // 1.- evita que el butó enrera et tregui de l'aplicació
-        if (window.history.state && window.history.state.preventExit) {
-            navigate(0);
-        }
-      }
-      // 2.- afageix un estat al historial per no surtir directament
-      window.history.pushState({preventExit: true},'');
-      // 3.- Gestiona events del butó enrera
-      window.addEventListener('popstate',anularReturn);
-      // 4.- Neteja 
-      return () => {
-          window.removeEventListener('popstate',anularReturn);
-          window.history.replaceState(null,'');
-      }
-     }, [navigate]);
-   // useEffect per anular buto retorn mòbil *********************
-  
+ 
   useEffect(() => {
     const fetchData = async () => {
       const linksCollection = collection(db, 'SantviHist');      
@@ -145,7 +126,7 @@ function Pantalla02b() {
         navigate('/Pantalla02');
       }
   }      
-   
+  Benrera(Sacabat);
   return (
     <>
     <JMHeader />  

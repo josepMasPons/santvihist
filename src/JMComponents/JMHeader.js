@@ -1,4 +1,3 @@
-// --- REVISAT VERSIO 6   10/03/2025  ---------------
 import { Container, Navbar, Nav } from "react-bootstrap"; 
 import logoSV from "../../src/SantviflixIcono.ico";
 import React, { useState, useEffect } from "react";

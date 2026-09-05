@@ -17,7 +17,7 @@ import { doc, updateDoc,
           query, orderBy, 
           limit  } from 'firebase/firestore'; 
 import { useNavigate } from 'react-router-dom';
-    
+import Benrera from '../JMGlobal/Benrera';    
   
 export default function JMAltaReg() {
   const [gravar, setGravar] = useState(0);  
@@ -131,28 +131,7 @@ export default function JMAltaReg() {
     };  
     fetchAllMediaI();  
   }, []);
-  
-    
-  useEffect(() => {    
-    const anularReturn = (event) => {
-    event.preventDefault();
-
-    // 1.- evita que el butó enrera et tregui de l'aplicació
-      if (window.history.state && window.history.state.preventExit) {
-        navigate(0);
-      }
-    }
-    // 2.- afageix un estat al historial per no surtir directament
-    window.history.pushState({preventExit: true},'');
-    // 3.- Gestiona events del butó enrera
-    window.addEventListener('popstate',anularReturn);
-    // 4.- Neteja 
-    return () => {
-      window.removeEventListener('popstate',anularReturn);
-      window.history.replaceState(null,'');
-    }  
-  }, [navigate]);  
-  
+ 
   const grups = [media.grup1];
   const handleSelect = (selectedIndex) => { 
     setUrlw(elements[selectedIndex].url);    
@@ -302,19 +281,6 @@ async function uploadFiles() {
   const files = Array.from(fileInput.files);
   const total = files.length;
   let pujat = 0;
-/*
- parraf antic sense reduir res************
-  files.forEach(file => {
-    const filePath = `santviHist/${c01}/${c02}/${file.webkitRelativePath || file.name}`;
-    const storageRef = ref(storage, filePath);
-    uploadBytes(storageRef, file)
-      .then(snapshot => {
-        setPujat(prev => prev + 1);
-        pujat++;
-        console.log(`✅ Pujat (${pujat}/${total}): ${snapshot.metadata.name}`);
-
- */ 
- 
   setIsUploading(true);   
   setProgresPercent(0);   
   //  console.log('pasat punt 2');
@@ -401,6 +367,7 @@ function Sacabat() {
   localStorage.setItem('Programa', '/Pantalla02');
   navigate('/Pantalla02');
 }  
+Benrera(Sacabat);
 return (
   <>  
    <JMHeader />

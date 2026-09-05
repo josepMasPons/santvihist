@@ -2,12 +2,10 @@
 import React, { useEffect, useState } from 'react';
 import { Form, Button, Container, Row, Col, Card} from "react-bootstrap";
 import "./Global.css";
-import { ref as refCar, listAll, getDownloadURL, uploadBytesResumable } from 'firebase/storage'; 
 import 'react-lazy-load-image-component/src/effects/blur.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import {storageCar, db } from '../firebaseLoc'; 
-import { LazyLoadImage } from 'react-lazy-load-image-component';
-import JMHeader from "./JMHeader_oldx";
+import JMHeader from "./JMHeader";
 import { doc, updateDoc, 
           getDoc, setDoc,
           getDocs, collection, 
@@ -15,7 +13,7 @@ import { doc, updateDoc,
           limit  } from 'firebase/firestore'; 
 import { deleteObject } from 'firebase/storage'; 
 import { useNavigate } from 'react-router-dom';
-import { CgNotes } from 'react-icons/cg';
+import Benrera from '../JMGlobal/Benrera';
 
 export default function JMAltaKey() {
   const navigate=useNavigate();
@@ -88,21 +86,8 @@ export default function JMAltaKey() {
           console.error('Error en obtenir l\'últim c00:', error);
         }
       };    
-      fetchAllMediaI(); 
-      const anularReturn = (event) => {
-         event.preventDefault();
-         if (window.history.state && 
-             window.history.state.preventExit) {
-              navigate(0);
-          }
-      } 
-      window.history.pushState({preventExit: true},'');
-      window.addEventListener('popstate',anularReturn);
-      return () => {
-         window.removeEventListener('popstate',anularReturn);
-         window.history.replaceState(null,'');
-      }
-  }, [navigate]);
+      fetchAllMediaI();   
+  }, []);
   const validateEmail = (valor) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(valor);
@@ -256,7 +241,7 @@ export default function JMAltaKey() {
     localStorage.setItem('Programa', '/Pantalla02');
     navigate('/Pantalla02');
   } 
-  
+  Benrera(Sacabat); 
   return ( 
     <>    
      <JMHeader />    
